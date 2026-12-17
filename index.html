@@ -81,7 +81,7 @@
       font-size: 11px;
     }
 
-    .pill-s7 {
+    .pill-s5 {
       background: #b45309;
       color: #ffffff;
       padding: 4px 10px;
@@ -249,16 +249,16 @@
           badge: 'BCJC',
           pillClass: 'pill-jc',
         },
-        station7: {
-          id: 'station7',
-          name: 'Timberline Station 7',
-          shortName: 'Timberline Stn 7',
-          address: '660 CO-46, Black Hawk, CO 80422 (39.839964, -105.481318)',
-          lat: 39.839964,
-          lng: -105.481318,
+        station5: {
+          id: 'station5',
+          name: 'Timberline Station 5',
+          shortName: 'Timberline Stn 5',
+          address: 'Timberline Station 5 (39.864614, -105.465911)',
+          lat: 39.864614,
+          lng: -105.465911,
           color: '#d97706',
-          badge: 'TFPD7',
-          pillClass: 'pill-s7',
+          badge: 'TFPD5',
+          pillClass: 'pill-s5',
         },
       };
 
@@ -498,7 +498,7 @@
         const bounds = new window.google.maps.LatLngBounds();
         SAMPLE_PROPERTIES.forEach((pt) => bounds.extend({ lat: pt.lat, lng: pt.lng }));
         bounds.extend({ lat: STATIONS.justiceCenter.lat, lng: STATIONS.justiceCenter.lng });
-        bounds.extend({ lat: STATIONS.station7.lat, lng: STATIONS.station7.lng });
+        bounds.extend({ lat: STATIONS.station5.lat, lng: STATIONS.station5.lng });
         gMap.fitBounds(bounds, { top: 65, right: 65, bottom: 65, left: 430 });
       }
 
@@ -908,7 +908,7 @@
 
       async function runEstimate(addressValue, preset = null) {
         const btn = document.getElementById('estimateBtn');
-        showStatus('info', 'Calculating ambulance routes from Boulder County Justice Center and Timberline Station 7...');
+        showStatus('info', 'Calculating ambulance routes from Boulder County Justice Center and Timberline Station 5...');
         btn.disabled = true;
         btn.classList.add('opacity-60');
 
@@ -921,12 +921,12 @@
             ? { lat: preset.lat, lng: preset.lng, formattedAddress: preset.label, source: 'Preset' }
             : await geocodeAddress(addressValue);
 
-          const [jcEst, s7Est] = await Promise.all([
+          const [jcEst, s5Est] = await Promise.all([
             routeFromStation(STATIONS.justiceCenter, target),
-            routeFromStation(STATIONS.station7, target),
+            routeFromStation(STATIONS.station5, target),
           ]);
 
-          const estimates = [jcEst, s7Est];
+          const estimates = [jcEst, s5Est];
           renderMapRoutes(target, estimates, true);
           renderSummaryCards(target, estimates);
 
